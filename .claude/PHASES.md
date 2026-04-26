@@ -6,7 +6,7 @@ Her faz için ayrı dosya mevcuttur. Veritabanı şeması ve ortak tipler ayrıc
 
 | # | Faz | Dosya | Durum |
 |---|-----|-------|-------|
-| 01 | Turborepo + Monorepo Kurulumu | [phase-01-turborepo.md](./phase-01-turborepo.md) | Bekliyor |
+| 01 | Turborepo + Monorepo Kurulumu | [phase-01-turborepo.md](./phase-01-turborepo.md) | ✅ Tamamlandı |
 | 02 | Supabase CLI Local Kurulum | [phase-02-supabase-local.md](./phase-02-supabase-local.md) | Bekliyor |
 | 03 | Veritabanı Şeması + Migration | — | Detaylandırılacak |
 | 04 | `packages/shared` — Ortak Tipler | — | Detaylandırılacak |

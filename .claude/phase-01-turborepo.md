@@ -1,4 +1,4 @@
-# Faz 01 — Turborepo + Monorepo Kurulumu
+# Faz 01 — Turborepo + Monorepo Kurulumu ✅ TAMAMLANDI
 
 ## Hedef
 Tüm uygulamaların (web, api, shared) birlikte yaşayacağı turborepo monorepo iskeletini kurmak.
