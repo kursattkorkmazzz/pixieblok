@@ -1,4 +1,4 @@
-# Faz 02 — Supabase CLI Local Kurulum
+# Faz 02 — Supabase CLI Local Kurulum ✅ TAMAMLANDI
 
 ## Hedef
 Supabase'i Docker üzerinde local olarak çalıştırmak. Geliştirme boyunca cloud'a bağımlı olmadan tam bir Supabase ortamı (DB, Auth, Storage, Studio) ayağa kaldırmak.
