@@ -8,7 +8,12 @@
       "PowerShell(pnpm --version 2>&1)",
       "Bash(npm install *)",
       "Bash(pnpm --version)",
-      "Bash(pnpm install *)"
+      "Bash(pnpm install *)",
+      "WebFetch(domain:ui.shadcn.com)",
+      "Bash(pnpm dlx *)",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(npx kill-port *)"
     ]
   }
 }
