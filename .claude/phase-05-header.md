@@ -1,4 +1,4 @@
-# Faz 05 — Header Komponenti
+# Faz 05 — Header Komponenti ✅ TAMAMLANDI
 
 ## Genel Davranış
 - Sticky (fixed top-0), tüm sayfalarda görünür
@@ -65,39 +65,44 @@ apps/web/src/
 
 ---
 
-## `use-is-mobile.ts` Hook'u
+## `use-device-type.ts` Hook'u
+
+**Paketler:**
+- `react-responsive` → `useMediaQuery` ile medya sorguları
+- `client-only` → yanlışlıkla Server Component'e import edilirse build-time hata verir
 
 ```ts
-"use client"
+// src/hooks/use-device-type.ts
+import 'client-only'
+import { useMediaQuery } from 'react-responsive'
 
-import { useEffect, useState } from "react"
+type DeviceType = "mobile" | "tablet" | "desktop"
 
-const MOBILE_BREAKPOINT = 768  // Tailwind md
+export function useDeviceType(): DeviceType {
+  const isMobile = useMediaQuery({ maxWidth: 767 })
+  const isTablet = useMediaQuery({ minWidth: 768, maxWidth: 1023 })
 
-export function useIsMobile() {
-  const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined)
-
-  useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-    const onChange = () => setIsMobile(mql.matches)
-    mql.addEventListener("change", onChange)
-    setIsMobile(mql.matches)
-    return () => mql.removeEventListener("change", onChange)
-  }, [])
-
-  return !!isMobile
+  if (isMobile) return "mobile"
+  if (isTablet) return "tablet"
+  return "desktop"
 }
 ```
 
-**Neden `matchMedia` tercih ettik?**
-- `resize` event'ine göre daha performanslı — her pixel değişiminde değil, yalnızca breakpoint geçildiğinde tetiklenir
-- SSR uyumlu: `undefined` başlangıç değeri, hydration mismatch'ini önler
+**Breakpoint tablosu (Tailwind uyumlu):**
+| Değer | Aralık |
+|---|---|
+| `"mobile"` | < 768px |
+| `"tablet"` | 768px – 1023px |
+| `"desktop"` | ≥ 1024px |
 
 **Kullanımı:**
 ```ts
-const isMobile = useIsMobile()
-// Header'da: isMobile ? <MobileLayout /> : <DesktopLayout />
+const device = useDeviceType()
+// Header'da: device === "mobile" ? <MobileHeader /> : <DesktopHeader />
+// tablet → desktop layout görür
 ```
+
+**Bilinen davranış:** SSR sırasında `react-responsive` ekran genişliğini bilemez, ilk render'da `"desktop"` döner. Hydration sonrası (~100ms) doğru değere geçer. Kabul edilmiş davranış.
 
 **İleride eklenebilecek diğer hook'lar (`hooks/` altına):**
 | Hook | Amaç |
